@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="p-4 rounded-3 bg-dark border">
+  <h1 class="display-6">Welcome to your Medication Dashboard</h1>
+  <p class="lead mb-0">
+    Track medications, provider instructions, and daily schedule entries (Taken / Skipped / Missed).
+  </p>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-7">
+    <div class="card border">
+      <div class="card-header">
+        <strong>Medications & Provider Consumption Instructions</strong>
+      </div>
+      <div class="card-body">
+        {% if meds %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>Medication</th>
+                  <th>Dosage</th>
+                  <th>Times/Day</th>
+                  <th>Time of Day</th>
+                  <th>Instructions</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for m in meds %}
+                <tr>
+                  <td>{{ m.title }}</td>
+                  <td>{{ m.dosage }}</td>
+                  <td>{{ m.times_per_day }}</td>
+                  <td>{{ m.time_of_day }}</td>
+                  <td>{{ m.provider_instructions }}</td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="mb-0">No medications yet. Add some on the <a href="{{ url_for('medications') }}">Medications</a> page.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border mb-4">
+      <div class="card-header">
+        <strong>Medical Provider / Insurance Profile</strong>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('save_profile') }}">
+          <div class="mb-2">
+            <label class="form-label">Medical Provider Name</label>
+            <input class="form-control" name="provider_name" value="{{ profile.provider_name if profile else '' }}">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Healthcare Organization Name</label>
+            <input class="form-control" name="healthcare_org" value="{{ profile.healthcare_org if profile else '' }}">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Healthcare Insurance Plan</label>
+            <input class="form-control" name="insurance_plan" value="{{ profile.insurance_plan if profile else '' }}">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Healthcare Insurance Number</label>
+            <input class="form-control" name="insurance_number" value="{{ profile.insurance_number if profile else '' }}">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Phone Number</label>
+            <input class="form-control" name="phone_number" value="{{ profile.phone_number if profile else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Provider Office Address</label>
+            <textarea class="form-control" name="office_address" rows="2">{{ profile.office_address if profile else '' }}</textarea>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Save Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card border">
+      <div class="card-header">
+        <strong>Recent Schedule Entries</strong>
+      </div>
+      <div class="card-body">
+        {% if schedule %}
+          <ul class="list-group list-group-flush">
+            {% for e in schedule %}
+              <li class="list-group-item bg-transparent">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>{{ e.medication_title }}</strong><br/>
+                    <span class="text-muted small">{{ e.consumption_datetime }}</span>
+                  </div>
+                  <span class="badge bg-info text-dark align-self-start">{{ e.status }}</span>
+                </div>
+                {% if e.notes %}
+                  <div class="small mt-1">{{ e.notes }}</div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="mb-0">No schedule entries yet. Add one on <a href="{{ url_for('schedule') }}">Schedule</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

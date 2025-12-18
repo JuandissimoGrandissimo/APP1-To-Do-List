@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Medication Schedule</h2>
+
+<div class="card border mb-4">
+  <div class="card-header"><strong>Add Schedule Entry</strong></div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Select Medication</label>
+          <select class="form-select" name="medication_id">
+            <option value="">-- Optional (or type title below) --</option>
+            {% for m in meds %}
+              <option value="{{ m.id }}">{{ m.title }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-text">If you don’t select, type the title manually below.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Medication Title (manual)</label>
+          <input class="form-control" name="medication_title" placeholder="e.g., Amoxicillin">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Medication Consumption Date & Time *</label>
+          <input class="form-control" type="datetime-local" name="consumption_datetime" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Taken / Skipped / Missed *</label>
+          <select class="form-select" name="status" required>
+            <option value="">-- select --</option>
+            <option>Taken</option>
+            <option>Skipped</option>
+            <option>Missed</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Notes</label>
+          <input class="form-control" name="notes" placeholder="Optional notes…">
+        </div>
+      </div>
+
+      <button class="btn btn-primary mt-3" type="submit">Save Entry</button>
+    </form>
+  </div>
+</div>
+
+<div class="card border">
+  <div class="card-header"><strong>Schedule List</strong></div>
+  <div class="card-body">
+    {% if schedule %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Date/Time</th>
+              <th>Medication</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for e in schedule %}
+            <tr>
+              <td>{{ e.consumption_datetime }}</td>
+              <td>{{ e.medication_title }}</td>
+              <td><span class="badge bg-info text-dark">{{ e.status }}</span></td>
+              <td>{{ e.notes }}</td>
+              <td class="text-end">
+                <form method="POST" action="{{ url_for('delete_schedule_entry', entry_id=e.id) }}">
+                  <button class="btn btn-sm btn-outline-warning" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mb-0">No schedule entries yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Connections</h2>
+
+<div class="card border">
+  <div class="card-body">
+    <p class="mb-2">
+      This page is the integration point for APP2 (Pill Countdown Calculator) in your combined Capstone site.
+    </p>
+
+    <div class="alert alert-info">
+      <strong>Planned integration:</strong> A calculator app that consumes APP1 JSON (or API endpoints)
+      and counts remaining pills based on dosage + Taken/Skipped/Missed entries.
+    </div>
+
+    <p class="mb-1"><strong>API endpoints available now:</strong></p>
+    <ul class="mb-0">
+      <li><code>/api/medications</code></li>
+      <li><code>/api/schedule</code></li>
+      <li><code>/api/profile</code></li>
+    </ul>
+
+    <hr>
+    <p class="mb-0">
+      When APP2 exists, you can embed it here (iframe) or link to it as a separate Render Web Service
+      under the same Render Project.
+    </p>
+  </div>
+</div>
+
+{% endblock %}

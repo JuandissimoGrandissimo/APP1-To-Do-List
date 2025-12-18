@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Medications</h2>
+
+<div class="card border mb-4">
+  <div class="card-header"><strong>Add Medication</strong></div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Medication Title *</label>
+          <input class="form-control" name="title" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Dosage</label>
+          <input class="form-control" name="dosage" placeholder="e.g., 10 mg">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Number of Times to Take</label>
+          <input class="form-control" name="times_per_day" placeholder="e.g., 2">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Time of Day</label>
+          <input class="form-control" name="time_of_day" placeholder="e.g., Morning / Night">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Prescription Number</label>
+          <input class="form-control" name="rx_number">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label"># of Pills in Prescription</label>
+          <input class="form-control" name="pills_in_prescription" placeholder="e.g., 60">
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Medical Provider Consumption Instructions</label>
+          <input class="form-control" name="provider_instructions" placeholder="e.g., Take with food">
+        </div>
+      </div>
+
+      <button class="btn btn-primary mt-3" type="submit">Add Medication</button>
+    </form>
+  </div>
+</div>
+
+<div class="card border">
+  <div class="card-header"><strong>Medication List</strong></div>
+  <div class="card-body">
+    {% if meds %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Dosage</th>
+              <th>Times/Day</th>
+              <th>Time of Day</th>
+              <th>Rx #</th>
+              <th>Pills</th>
+              <th>Instructions</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for m in meds %}
+            <tr>
+              <td>{{ m.title }}</td>
+              <td>{{ m.dosage }}</td>
+              <td>{{ m.times_per_day }}</td>
+              <td>{{ m.time_of_day }}</td>
+              <td>{{ m.rx_number }}</td>
+              <td>{{ m.pills_in_prescription }}</td>
+              <td>{{ m.provider_instructions }}</td>
+              <td class="text-end">
+                <form method="POST" action="{{ url_for('delete_medication', med_id=m.id) }}">
+                  <button class="btn btn-sm btn-outline-warning" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mb-0">No medications added yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
